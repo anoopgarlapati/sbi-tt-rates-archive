@@ -21,7 +21,12 @@ jobs:
         FILE_NAME="$(date '+%Y-%m-%d-%H:%M').pdf"
         DIRECTORY="$YEAR/$MONTH"
         mkdir -p "$DIRECTORY"
-        wget -O "$DIRECTORY/$FILE_NAME" https://sbi.bank.in/documents/16012/1400784/FOREX_CARD_RATES.pdf
+        curl --fail --location \
+          --retry 5 --retry-all-errors --retry-delay 5 \
+          --user-agent 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36' \
+          --output "$DIRECTORY/$FILE_NAME" \
+          'https://sbi.bank.in/documents/16012/1400784/FOREX_CARD_RATES.pdf'
+        file "$DIRECTORY/$FILE_NAME" | grep -q 'PDF document'
         echo "pdf_path=$DIRECTORY/$FILE_NAME" >> "$GITHUB_OUTPUT"
 
     - name: Commit and push changes
