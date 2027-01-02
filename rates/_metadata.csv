@@ -2326,3 +2326,4 @@ date,source_file,currencies_found,status,parse_warnings,processed_at
 2026-12-31,2026/12/2026-12-31-19:17.pdf,0,success,Reference rates section header not found in PDF content,2026-12-31T19:17:25
 2027-01-01,2027/01/2027-01-01-04:47.pdf,0,success,Reference rates section header not found in PDF content,2027-01-01T04:47:28
 2027-01-01,2027/01/2027-01-01-19:15.pdf,0,success,Reference rates section header not found in PDF content,2027-01-01T19:16:04
+2027-01-01,2027/01/2027-01-02-04:14.pdf,0,success,Reference rates section header not found in PDF content,2027-01-02T04:15:03
